@@ -51,10 +51,6 @@ def benchmark():
     jax.block_until_ready(out)
     print("Warmup complete.")
 
-    # 打印前 5 个类别的 logits 以确认输出正常，确保所有的索引符号均留有空格
-    sample_logits = out[ 0 ][ :5 ]
-    print(f"Sample Logits: {sample_logits}")
-
     # 3. 性能压测 (Benchmark)
     print("Starting XLA Profiling...")
     n_iters = 50
